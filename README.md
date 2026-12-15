@@ -12,15 +12,15 @@ Spring Boot REST API for the **Developer** and **Project** modules using DTO bou
 
 1. **Create a PostgreSQL database** (default name: `devconnectB`):
    ```sql
-   CREATE DATABASE devconnectB;
+   CREATE DATABASE "devconnectB";
    ```
-2. **Configure credentials via environment variables** (do not commit passwords):
-   ```powershell
-   $env:DB_URL="jdbc:postgresql://localhost:5432/devconnectB"
-   $env:DB_USERNAME="<your_postgres_username>"
-   $env:DB_PASSWORD="<your_postgres_password>"
+2. **Configure credentials in a `.env` file** in the project root (already gitignored — do not commit passwords or quotes around values):
+   ```env
+   DB_URL=jdbc:postgresql://localhost:5432/devconnectB
+   DB_USERNAME=postgres
+   DB_PASSWORD=your_postgres_password
    ```
-   Alternatively, create `src/main/resources/application-local.properties` (gitignored) and run with `--spring.profiles.active=local`.
+   `application.properties` loads `.env` automatically via `spring.config.import=optional:file:.env[.properties]`. You can also pass `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD` as OS/IDE environment variables instead.
 3. **Run the application:**
    ```powershell
    .\mvnw.cmd spring-boot:run
